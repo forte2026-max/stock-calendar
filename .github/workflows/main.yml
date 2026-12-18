@@ -1,0 +1,61 @@
+name
+:
+Update Stock Calendar Data
+
+Copy path
+
+on
+:
+
+Copy path
+
+schedule
+:
+
+Copy path
+
+0
+:
+1 key
+
+Copy path
+
+1
+:
+1 key
+
+Copy path
+workflow_dispatch
+:
+null
+
+Copy path
+
+permissions
+:
+
+Copy path
+contents
+:
+write
+
+Copy path
+
+jobs
+:
+
+Copy path
+
+update
+:
+
+Copy path
+runs-on
+:
+ubuntu-latest
+
+Copy path
+
+steps
+:
+항목 5개
