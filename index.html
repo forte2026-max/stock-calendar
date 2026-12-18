@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#111827" />
+  <title>1개월 선행 투자 캘린더 v3</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      color: var(--text);
+    }
+    .app {
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg);
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 24px rgba(0,0,0,0.08);
+      padding-bottom: 72px;
+    }
+    header {
+      background: var(--card);
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .header-top h1 { font-size: 17px; font-weight: 700; }
+    .badge {
+      font-size: 11px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 4px 8px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+    .sync-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .sync-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .summary-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .summary-box {
+      flex: 1;
+      background: var(--bg);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .summary-box strong {
+      display: block;
+      font-size: 12px;
+      color: var(--text);
+      margin-top: 2px;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 7px 0;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #111827;
+      color: #fff;
+      border-color: #111827;
+    }
+    .calendar-wrap {
+      background: var(--card);
+      margin: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .legend {
+      display: flex;
+      gap: 10px;
+      padding: 10px 12px;
+      font-size: 11px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      background: #fafafa;
+      flex-wrap: wrap;
+    }
+    .legend span { display: flex; align-items: center; gap: 4px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .gantt-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table.gantt {
+      width: 100%;
+      min-width: 600px;
+      border-collapse: collapse;
+    }
+    table.gantt th, table.gantt td {
+      border-bottom: 1px solid #f1f5f9;
+      padding: 8px 4px;
+      text-align: center;
+      font-size: 11px;
+    }
+    table.gantt th {
+      background: #f8fafc;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    table.gantt th.sticky, table.gantt td.sticky {
+      position: sticky;
+      left: 0;
+      background: #fff;
+      z-index: 2;
+      text-align: left;
+      padding-left: 10px;
+      min-width: 118px;
+      border-right: 1px solid var(--border);
+    }
+    table.gantt th.sticky { background: #f8fafc; }
+    .stock-row { cursor: pointer; }
+    .stock-row:active td { background: #f1f5f9; }
+    .stock-name {
+      font-weight: 700;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .stock-sub {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .overheat-tag {
+      font-size: 9px;
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 1px 4px;
+      border-radius: 4px;
+      margin-left: 3px;
+      font-weight: 700;
+    }
+    .alert-tag {
+      font-size: 9px;
+      background: #fef3c7;
+      color: #b45309;
+      padding: 1px 4px;
+      border-radius: 4px;
+      margin-left: 3px;
+      font-weight: 700;
+    }
+    .bar {
+      padding: 6px 2px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .bar.buy { opacity: 1; }
+    .bar.hold { opacity: 0.35; }
+    .bar.sell { background: #d97706 !important; color: #fff; }
+    .bar.wait { background: #f1f5f9 !important; color: #94a3b8; font-weight: 500; }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      display: none;
+      justify-content: center;
+      align-items: flex-end;
+      z-index: 50;
+    }
+    .overlay.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-width: 430px;
+      background: #fff;
+      border-radius: 20px 20px 0 0;
+      padding: 14px 18px 24px;
+      animation: slideUp 0.2s ease-out;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .handle {
+      width: 38px;
+      height: 4px;
+      background: #d1d5db;
+      border-radius: 99px;
+      margin: 0 auto 12px;
+    }
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+    .sheet-title { font-size: 17px; font-weight: 700; }
+    .sheet-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .close-btn {
+      border: none;
+      background: #f3f4f6;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .status-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .status-ok { color: #059669; font-weight: 700; }
+    .status-hot { color: #dc2626; font-weight: 700; }
+    .price-input-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .price-input-row label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .price-input-row input {
+      width: 140px;
+      padding: 6px 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: right;
+      background: #fff;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .calc-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .calc-card small { font-size: 11px; color: var(--muted); display: block; }
+    .calc-card strong { font-size: 15px; margin-top: 3px; display: block; }
+    .buy-c strong { color: #1d4ed8; }
+    .sell-c strong { color: #059669; }
+    .stop-c strong { color: #dc2626; }
+    .tax-note {
+      font-size: 11px;
+      color: #6b7280;
+      margin-bottom: 10px;
+      padding: 6px 8px;
+      background: #fefce8;
+      border-radius: 6px;
+      border: 1px solid #fef08a;
+    }
+    .memo-box {
+      background: #f8fafc;
+      border-left: 3px solid #111827;
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #374151;
+    }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 430px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      padding: 8px 0 12px;
+    }
+    .nav-item {
+      flex: 1;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-item.active { color: #111827; }
+    .tip {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      margin: 4px 12px 0;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="header-top">
+        <h1>1개월 선행 투자 캘린더</h1>
+        <span class="badge">현금 30%+ 유지</span>
+      </div>
+      <div class="sync-row">
+        <span id="updatedAt">마지막 갱신: 로컬 기본 데이터</span>
+        <button class="sync-btn" onclick="loadLatestData()">↻ 새로고침</button>
+      </div>
+      <div class="summary-row">
+        <div class="summary-box">
+          표시 종목 수
+          <strong id="countVal">9개 종목</strong>
+        </div>
+        <div class="summary-box">
+          자동 갱신 (KST)
+          <strong>07:30(미) · 16:30(국)</strong>
+        </div>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="filterTab('ALL', this)">전체</button>
+        <button class="tab-btn" onclick="filterTab('SWING', this)">국내 스윙</button>
+        <button class="tab-btn" onclick="filterTab('LONG', this)">장기 성장</button>
+      </div>
+    </header>
+
+    <div class="calendar-wrap">
+      <div class="legend">
+        <span><i class="dot" style="background:#2563eb"></i>매수</span>
+        <span><i class="dot" style="background:#93c5fd"></i>보유</span>
+        <span><i class="dot" style="background:#d97706"></i>매도·점검</span>
+        <span><i class="dot" style="background:#e5e7eb"></i>대기/과열</span>
+      </div>
+      <div class="gantt-scroll">
+        <table class="gantt">
+          <thead>
+            <tr>
+              <th class="sticky">종목 (터치)</th>
+              <th>12/22~29</th>
+              <th>12/30~1/3</th>
+              <th>1/4~1/14</th>
+              <th>1/15~1/28</th>
+              <th>1/29~2/5</th>
+            </tr>
+          </thead>
+          <tbody id="ganttBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="tip">💡 평일 <strong>07:30 KST(미국장 마감 후)</strong> 및 <strong>16:30 KST(국내장 마감 후)</strong><br>data.json 갱신 및 텔레그램 알림이 자동 발송됩니다.</p>
+
+    <div class="bottom-nav">
+      <div class="nav-item active">📅 타임라인</div>
+      <div class="nav-item" onclick="alert('종목 막대를 터치해 기준가를 직접 수정하면 단가가 즉시 재계산됩니다.')">💰 단가계산</div>
+      <div class="nav-item" onclick="alert('GitHub Secrets에 TELEGRAM_BOT_TOKEN과 TELEGRAM_CHAT_ID를 등록하면 07:30(미국)·16:30(국내)에 알림이 발송됩니다.')">🔔 텔레그램</div>
+    </div>
+  </div>
+
+  <!-- Bottom Sheet -->
+  <div class="overlay" id="overlay" onclick="closeSheet(event)">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title" id="sTitle"></div>
+          <div class="sheet-sub" id="sSub"></div>
+        </div>
+        <button class="close-btn" onclick="forceClose()">✕</button>
+      </div>
+
+      <div class="status-strip">
+        <span id="sReturn1m">최근 1개월: 계산 대기</span>
+        <span id="sFilterStatus" class="status-ok">비과열 ✅</span>
+      </div>
+
+      <div class="price-input-row">
+        <label id="sPriceLabel">현재 기준가 입력</label>
+        <input type="number" id="baseInput" oninput="recalc()" />
+      </div>
+
+      <div class="calc-grid">
+        <div class="calc-card buy-c">
+          <small id="lBuy1">1차 매수</small>
+          <strong id="vBuy1">-</strong>
+        </div>
+        <div class="calc-card buy-c">
+          <small id="lBuy2">2차 매수</small>
+          <strong id="vBuy2">-</strong>
+        </div>
+        <div class="calc-card sell-c">
+          <small id="lSell">목표 매도</small>
+          <strong id="vSell">-</strong>
+        </div>
+        <div class="calc-card stop-c">
+          <small id="lStop">기계적 손절</small>
+          <strong id="vStop">-</strong>
+        </div>
+      </div>
+
+      <div class="tax-note" id="sTaxNote">
+        ※ 순수 주가 비율 기준이며, 실제 수익은 수수료·세금·환율을 반영해 확인하세요.
+      </div>
+
+      <div class="memo-box" id="sMemo"></div>
+    </div>
+  </div>
+
+  <script>
+    const FALLBACK_DATA = {
+      updatedAt: "로컬 기본 데이터 (data.json 연결 전)",
+      stocks: [
+        { id:"gst", name:"GST", code:"083450", market:"KRW", type:"SWING", sector:"반도체 스크러버·칠러", color:"#2563eb", basePrice:25000, return1m:null, overheat:false, e1:0.97, e2:0.93, target:1.12, stop:0.92, plan:["buy","hold","hold","hold","sell"], labels:["매수","보유","보유","보유","매도·점검"], memo:"연말 양도세 회피 눌림목 진입 → 4Q 실적 발표 시점 분할 차익 실현" },
+        { id:"ls", name:"LS일렉트릭", code:"010120", market:"KRW", type:"SWING", sector:"AI 데이터센터 전력·배전", color:"#059669", basePrice:180000, return1m:null, overheat:false, e1:0.97, e2:0.93, target:1.12, stop:0.92, plan:["buy","hold","hold","sell","wait"], labels:["매수","보유","보유","1차매도","청산"], memo:"연말 눌림목 진입 → CES 2027 이후 헤드라인 노출 시 +12~15% 분할 매도" },
+        { id:"hanwha", name:"한화에어로", code:"012450", market:"KRW", type:"SWING", sector:"우주·방산 수출", color:"#ea580c", basePrice:350000, return1m:null, overheat:false, e1:0.95, e2:0.90, target:1.15, stop:0.91, plan:["wait","buy","hold","hold","sell"], labels:["대기","매수","보유","보유","매도·점검"], memo:"정상회담 뉴스 직후 차익 매물 소화(20일선 부근) 확인 후 접근 → 연간 수주 가이던스 점검" },
+        { id:"avgo", name:"브로드컴", code:"AVGO", market:"USD", type:"LONG", sector:"AI 네트워크·커스텀 칩", color:"#7c3aed", basePrice:220, return1m:null, overheat:false, e1:0.96, e2:0.91, target:1.20, stop:0.90, plan:["wait","wait","buy","hold","sell"], labels:["대기","대기","매수","보유","CAPEX점검"], memo:"나스닥 조정 시 장기 계좌 분할 매수 → 1월 말 빅테크 2027년 AI 설비투자 가이던스 확인" },
+        { id:"panw", name:"팔로알토", code:"PANW", market:"USD", type:"LONG", sector:"엔터프라이즈 보안·PQC", color:"#dc2626", basePrice:380, return1m:null, overheat:false, e1:0.96, e2:0.91, target:1.20, stop:0.90, plan:["wait","wait","buy","hold","hold"], labels:["대기","대기","매수","보유","장기보유"], memo:"글로벌 보안 플랫폼 통합 록인 효과 기반 장기 적립식 보유" },
+        { id:"robotis", name:"로보티즈", code:"108490", market:"KRW", type:"LONG", sector:"휴머노이드 로봇 병목", color:"#ca8a04", basePrice:30000, return1m:null, overheat:false, e1:0.96, e2:0.91, target:1.18, stop:0.91, plan:["buy","hold","hold","hold","sell"], labels:["매수","보유","보유","보유","실적점검"], memo:"빅테크 휴머노이드 양산 시 공급 병목 액추에이터 장기 성장" },
+        { id:"sphere", name:"스피어", code:"347700", market:"KRW", type:"LONG", sector:"우주 발사체 특수소재", color:"#92400e", basePrice:12000, return1m:null, overheat:false, e1:0.96, e2:0.92, target:1.18, stop:0.91, plan:["wait","wait","buy","hold","hold"], labels:["관망","관망","매수","보유","장기보유"], memo:"발사체 장기 공급 계약 기반 물량 확대 모멘텀 추적" },
+        { id:"adtech", name:"에이디테크", code:"200710", market:"KRW", type:"LONG", sector:"시스템반도체 디자인하우스", color:"#0284c7", basePrice:24000, return1m:null, overheat:false, e1:0.96, e2:0.91, target:1.15, stop:0.91, plan:["buy","hold","hold","hold","sell"], labels:["매수","보유","보유","보유","수주점검"], memo:"선단 공정 AI 칩·ASIC 양산 고객사 확대에 따른 실적 점프" },
+        { id:"seers", name:"씨어스", code:"458870", market:"KRW", type:"LONG", sector:"디지털 헬스·원격모니터링", color:"#16a34a", basePrice:15000, return1m:null, overheat:false, e1:0.96, e2:0.91, target:1.15, stop:0.91, plan:["wait","wait","buy","hold","sell"], labels:["관망","관망","매수","보유","보급점검"], memo:"스마트 병동 초기 침투율 시장 내 흑자 기반 장기 성장" }
+      ]
+    };
+
+    let stocks = FALLBACK_DATA.stocks;
+    let currentFilter = 'ALL';
+    let activeStock = null;
+
+    async function loadLatestData() {
+      try {
+        const res = await fetch('./data.json?t=' + Date.now());
+        if (!res.ok) throw new Error('no data.json');
+        const json = await res.json();
+        if (json.stocks && json.stocks.length > 0) {
+          stocks = json.stocks;
+          document.getElementById('updatedAt').textContent = '마지막 갱신: ' + (json.updatedAt || '방금');
+        }
+      } catch (e) {
+        document.getElementById('updatedAt').textContent = FALLBACK_DATA.updatedAt;
+      }
+      render();
+    }
+
+    function render() {
+      const body = document.getElementById('ganttBody');
+      const filtered = stocks.filter(s => currentFilter === 'ALL' || s.type === currentFilter);
+      document.getElementById('countVal').textContent = filtered.length + '개 종목';
+
+      body.innerHTML = filtered.map(s => `
+        <tr class="stock-row" onclick="openSheet('${s.id}')">
+          <td class="sticky">
+            <div class="stock-name">
+              <i class="dot" style="background:${s.color}"></i>${s.name}
+              ${s.overheat ? '<span class="overheat-tag">과열</span>' : ''}
+              ${s.signal ? `<span class="alert-tag">${s.signal}</span>` : ''}
+            </div>
+            <div class="stock-sub">${s.code} · ${s.type === 'SWING' ? '스윙' : '장기'}</div>
+          </td>
+          ${s.plan.map((p, idx) => {
+            const cls = (s.overheat && p === 'buy') ? 'wait' : p;
+            const txt = (s.overheat && p === 'buy') ? '관망' : s.labels[idx];
+            return `<td><div class="bar ${cls}" style="background:${s.color}">${txt}</div></td>`;
+          }).join('')}
+        </tr>
+      `).join('');
+    }
+
+    function filterTab(type, btn) {
+      currentFilter = type;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    }
+
+    function fmt(num, market) {
+      if (market === 'USD') return '$' + Number(num).toFixed(2);
+      return Math.round(num).toLocaleString('ko-KR') + '원';
+    }
+
+    function openSheet(id) {
+      activeStock = stocks.find(s => s.id === id);
+      document.getElementById('sTitle').textContent = `${activeStock.name} (${activeStock.code})`;
+      document.getElementById('sSub').textContent = `${activeStock.sector} · ${activeStock.type === 'SWING' ? '국내 스윙' : '장기 성장'}`;
+      document.getElementById('sPriceLabel').textContent = `기준가 입력 (${activeStock.market === 'USD' ? 'USD' : 'KRW'})`;
+      document.getElementById('baseInput').value = activeStock.basePrice;
+
+      const r1mEl = document.getElementById('sReturn1m');
+      const stEl = document.getElementById('sFilterStatus');
+      if (activeStock.return1m === null || activeStock.return1m === undefined) {
+        r1mEl.textContent = '최근 1개월: 수동 확인 필요';
+        stEl.textContent = '비과열 ✅';
+        stEl.className = 'status-ok';
+      } else {
+        const sign = activeStock.return1m > 0 ? '+' : '';
+        r1mEl.textContent = `최근 1개월: ${sign}${activeStock.return1m}%`;
+        if (activeStock.overheat) {
+          stEl.textContent = '과열 (+30% 이상) ⚠️';
+          stEl.className = 'status-hot';
+        } else {
+          stEl.textContent = '비과열 ✅';
+          stEl.className = 'status-ok';
+        }
+      }
+
+      const taxEl = document.getElementById('sTaxNote');
+      if (activeStock.market === 'USD') {
+        taxEl.textContent = '※ 미국 주식: 연 250만 원 초과 수익분 22% 양도세 및 환율 변동 별도 반영 필요';
+      } else {
+        taxEl.textContent = '※ 국내 주식: 증권거래세 및 매매 수수료 별도 반영 필요 (순수 주가 비율 계산)';
+      }
+
+      document.getElementById('sMemo').textContent = activeStock.memo;
+      recalc();
+      document.getElementById('overlay').classList.add('open');
+    }
+
+    function recalc() {
+      if (!activeStock) return;
+      const base = parseFloat(document.getElementById('baseInput').value) || 0;
+      activeStock.basePrice = base;
+      const b1 = base * activeStock.e1;
+      const b2 = base * activeStock.e2;
+      const avg = (b1 + b2) / 2;
+      const target = avg * activeStock.target;
+      const stop = avg * activeStock.stop;
+
+      document.getElementById('lBuy1').textContent = `1차 매수 (${Math.round((activeStock.e1 - 1) * 100)}%)`;
+      document.getElementById('lBuy2').textContent = `2차 매수 (${Math.round((activeStock.e2 - 1) * 100)}%)`;
+      document.getElementById('lSell').textContent = `목표 매도 (+${Math.round((activeStock.target - 1) * 100)}%)`;
+      document.getElementById('lStop').textContent = `기계적 손절 (${Math.round((activeStock.stop - 1) * 100)}%)`;
+
+      document.getElementById('vBuy1').textContent = fmt(b1, activeStock.market);
+      document.getElementById('vBuy2').textContent = fmt(b2, activeStock.market);
+      document.getElementById('vSell').textContent = fmt(target, activeStock.market);
+      document.getElementById('vStop').textContent = fmt(stop, activeStock.market);
+    }
+
+    function closeSheet(e) { if (e.target.id === 'overlay') forceClose(); }
+    function forceClose() { document.getElementById('overlay').classList.remove('open'); }
+
+    loadLatestData();
+  </script>
+</body>
+</html>
