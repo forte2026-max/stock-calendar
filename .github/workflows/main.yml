@@ -1,61 +1,38 @@
-name
-:
-Update Stock Calendar Data
+name: Update Stock Calendar Data
 
-Copy path
+on:
+  schedule:
+    - cron: '30 22 * * 0-4'
+    - cron: '30 7 * * 1-5'
+  workflow_dispatch:
 
-on
-:
+permissions:
+  contents: write
 
-Copy path
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-schedule
-:
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
 
-Copy path
+      - name: Install dependencies
+        run: pip install -r requirements.txt
 
-0
-:
-1 key
+      - name: Run stock updater & Telegram alert
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python update_stocks.py
 
-Copy path
-
-1
-:
-1 key
-
-Copy path
-workflow_dispatch
-:
-null
-
-Copy path
-
-permissions
-:
-
-Copy path
-contents
-:
-write
-
-Copy path
-
-jobs
-:
-
-Copy path
-
-update
-:
-
-Copy path
-runs-on
-:
-ubuntu-latest
-
-Copy path
-
-steps
-:
-항목 5개
+      - name: Commit and push data.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git diff --cached --quiet || (git commit -m "chore: update stock prices and 1m returns" && git push)
