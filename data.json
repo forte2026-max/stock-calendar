@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 17:20 KST (국내장 마감 기준)",
+  "updatedAt": "2026-12-21 08:04 KST (미국장 마감 기준)",
   "stocks": [
     {
       "id": "gst",
@@ -92,8 +92,8 @@
         "매도·점검"
       ],
       "memo": "정상회담 뉴스 직후 차익 매물 소화(20일선 부근) 확인 후 접근 → 연간 수주 가이던스 점검",
-      "basePrice": 630000,
-      "return1m": 4.48,
+      "basePrice": 631000,
+      "return1m": 4.64,
       "overheat": false,
       "signal": ""
     },
@@ -124,8 +124,8 @@
         "CAPEX점검"
       ],
       "memo": "나스닥 조정 시 장기 계좌 분할 매수 → 1월 말 빅테크 2027년 AI 설비투자 가이던스 확인",
-      "basePrice": 389.05,
-      "return1m": 9.89,
+      "basePrice": 391.05,
+      "return1m": 12.81,
       "overheat": false,
       "signal": ""
     },
@@ -156,8 +156,8 @@
         "장기보유"
       ],
       "memo": "글로벌 보안 플랫폼 통합 록인 효과 기반 장기 적립식 보유",
-      "basePrice": 465.99,
-      "return1m": 37.09,
+      "basePrice": 487.45,
+      "return1m": 34.76,
       "overheat": true,
       "signal": "과열"
     },
@@ -188,8 +188,8 @@
         "실적점검"
       ],
       "memo": "빅테크 휴머노이드 양산 시 공급 병목 액추에이터 장기 성장",
-      "basePrice": 268000,
-      "return1m": 14.78,
+      "basePrice": 269000,
+      "return1m": 15.2,
       "overheat": false,
       "signal": ""
     },
@@ -252,8 +252,8 @@
         "수주점검"
       ],
       "memo": "선단 공정 AI 칩·ASIC 양산 고객사 확대에 따른 실적 점프",
-      "basePrice": 17860,
-      "return1m": 18.44,
+      "basePrice": 17870,
+      "return1m": 18.5,
       "overheat": false,
       "signal": ""
     },
@@ -284,8 +284,8 @@
         "보급점검"
       ],
       "memo": "스마트 병동 초기 침투율 시장 내 흑자 기반 장기 성장",
-      "basePrice": 20300,
-      "return1m": 43.97,
+      "basePrice": 20450,
+      "return1m": 45.04,
       "overheat": true,
       "signal": "과열"
     }
