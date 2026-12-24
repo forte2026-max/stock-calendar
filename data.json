@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24 07:59 KST (미국장 마감 기준)",
+  "updatedAt": "2026-12-24 17:27 KST (국내장 마감 기준)",
   "stocks": [
     {
       "id": "gst",
@@ -28,8 +28,8 @@
         "매도·점검"
       ],
       "memo": "연말 양도세 회피 눌림목 진입 → 4Q 실적 발표 시점 분할 차익 실현",
-      "basePrice": 44600,
-      "return1m": 11.64,
+      "basePrice": 43600,
+      "return1m": 11.37,
       "overheat": false,
       "signal": ""
     },
@@ -60,8 +60,8 @@
         "청산"
       ],
       "memo": "연말 눌림목 진입 → CES 2027 이후 헤드라인 노출 시 +12~15% 분할 매도",
-      "basePrice": 156600,
-      "return1m": 41.46,
+      "basePrice": 155800,
+      "return1m": 37.88,
       "overheat": true,
       "signal": "과열"
     },
@@ -92,8 +92,8 @@
         "매도·점검"
       ],
       "memo": "정상회담 뉴스 직후 차익 매물 소화(20일선 부근) 확인 후 접근 → 연간 수주 가이던스 점검",
-      "basePrice": 747000,
-      "return1m": 20.1,
+      "basePrice": 735000,
+      "return1m": 17.41,
       "overheat": false,
       "signal": ""
     },
@@ -125,9 +125,9 @@
       ],
       "memo": "나스닥 조정 시 장기 계좌 분할 매수 → 1월 말 빅테크 2027년 AI 설비투자 가이던스 확인",
       "basePrice": 399.65,
-      "return1m": 27.69,
-      "overheat": false,
-      "signal": ""
+      "return1m": 32.98,
+      "overheat": true,
+      "signal": "과열"
     },
     {
       "id": "panw",
@@ -157,7 +157,7 @@
       ],
       "memo": "글로벌 보안 플랫폼 통합 록인 효과 기반 장기 적립식 보유",
       "basePrice": 496.6,
-      "return1m": 40.51,
+      "return1m": 40.68,
       "overheat": true,
       "signal": "과열"
     },
@@ -188,8 +188,8 @@
         "실적점검"
       ],
       "memo": "빅테크 휴머노이드 양산 시 공급 병목 액추에이터 장기 성장",
-      "basePrice": 261500,
-      "return1m": -7.6,
+      "basePrice": 264500,
+      "return1m": -7.19,
       "overheat": false,
       "signal": ""
     },
@@ -220,10 +220,10 @@
         "장기보유"
       ],
       "memo": "발사체 장기 공급 계약 기반 물량 확대 모멘텀 추적",
-      "basePrice": 28400,
-      "return1m": 53.51,
-      "overheat": true,
-      "signal": "과열"
+      "basePrice": 27100,
+      "return1m": 16.31,
+      "overheat": false,
+      "signal": ""
     },
     {
       "id": "adtech",
@@ -252,8 +252,8 @@
         "수주점검"
       ],
       "memo": "선단 공정 AI 칩·ASIC 양산 고객사 확대에 따른 실적 점프",
-      "basePrice": 17040,
-      "return1m": 23.12,
+      "basePrice": 17110,
+      "return1m": 21.43,
       "overheat": false,
       "signal": ""
     },
@@ -284,8 +284,8 @@
         "보급점검"
       ],
       "memo": "스마트 병동 초기 침투율 시장 내 흑자 기반 장기 성장",
-      "basePrice": 21850,
-      "return1m": 60.54,
+      "basePrice": 19810,
+      "return1m": 40.6,
       "overheat": true,
       "signal": "과열"
     }
