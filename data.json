@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30 07:56 KST (미국장 마감 기준)",
+  "updatedAt": "2026-12-30 17:24 KST (국내장 마감 기준)",
   "stocks": [
     {
       "id": "gst",
@@ -28,8 +28,8 @@
         "매도·점검"
       ],
       "memo": "연말 양도세 회피 눌림목 진입 → 4Q 실적 발표 시점 분할 차익 실현",
-      "basePrice": 42750,
-      "return1m": -5.94,
+      "basePrice": 42350,
+      "return1m": -8.43,
       "overheat": false,
       "signal": ""
     },
@@ -60,8 +60,8 @@
         "청산"
       ],
       "memo": "연말 눌림목 진입 → CES 2027 이후 헤드라인 노출 시 +12~15% 분할 매도",
-      "basePrice": 160900,
-      "return1m": 22.08,
+      "basePrice": 156400,
+      "return1m": 8.84,
       "overheat": false,
       "signal": ""
     },
@@ -92,8 +92,8 @@
         "매도·점검"
       ],
       "memo": "정상회담 뉴스 직후 차익 매물 소화(20일선 부근) 확인 후 접근 → 연간 수주 가이던스 점검",
-      "basePrice": 776000,
-      "return1m": 14.79,
+      "basePrice": 750000,
+      "return1m": 8.38,
       "overheat": false,
       "signal": ""
     },
@@ -188,8 +188,8 @@
         "실적점검"
       ],
       "memo": "빅테크 휴머노이드 양산 시 공급 병목 액추에이터 장기 성장",
-      "basePrice": 290500,
-      "return1m": -4.44,
+      "basePrice": 287500,
+      "return1m": -5.58,
       "overheat": false,
       "signal": ""
     },
@@ -220,8 +220,8 @@
         "장기보유"
       ],
       "memo": "발사체 장기 공급 계약 기반 물량 확대 모멘텀 추적",
-      "basePrice": 31550,
-      "return1m": 24.95,
+      "basePrice": 31400,
+      "return1m": 19.17,
       "overheat": false,
       "signal": ""
     },
@@ -252,8 +252,8 @@
         "수주점검"
       ],
       "memo": "선단 공정 AI 칩·ASIC 양산 고객사 확대에 따른 실적 점프",
-      "basePrice": 17280,
-      "return1m": 3.85,
+      "basePrice": 17680,
+      "return1m": 4.86,
       "overheat": false,
       "signal": ""
     },
@@ -284,8 +284,8 @@
         "보급점검"
       ],
       "memo": "스마트 병동 초기 침투율 시장 내 흑자 기반 장기 성장",
-      "basePrice": 23000,
-      "return1m": 42.59,
+      "basePrice": 24200,
+      "return1m": 48.83,
       "overheat": true,
       "signal": "과열"
     }
